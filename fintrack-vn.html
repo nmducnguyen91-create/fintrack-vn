@@ -2939,49 +2939,49 @@ function migrateData(){
       else if(p.includes('mb')||p.includes('mab'))d.acct='ac_mab';
     });
   }
-  if(!db._lionFix3){db._lionFix3=true;changed=true;ensureAccounts();
+  if(false&&!db._lionFix3){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._lionFix3=true;changed=true;ensureAccounts();
     const _lc=(db.accounts||[]).find(x=>x.type==='credit'&&/lion/i.test(x.name||''));
     if(_lc){const AVAIL=105651715,DUE=17931074;
       try{const s=cardStmtClosed(_lc);_lc.opening=(_lc.opening||0)-(DUE-s.stmt);}catch(e){}
       _lc.limit=cardTotDebt(_lc)+AVAIL;}
   }
-  if(!db._lionFix2){db._lionFix2=true;changed=true;ensureAccounts();
+  if(false&&!db._lionFix2){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._lionFix2=true;changed=true;ensureAccounts();
     const _lc=(db.accounts||[]).find(x=>x.type==='credit'&&/lion/i.test(x.name||''));
     if(_lc){try{_lc.stmtOverrideKey=cardStmtClosed(_lc).closeStr;_lc.stmtOverride=17931074;}catch(e){}}
   }
-  if(!db._vpFix2){db._vpFix2=true;changed=true;ensureAccounts();
+  if(false&&!db._vpFix2){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._vpFix2=true;changed=true;ensureAccounts();
     const _vc=(db.accounts||[]).find(x=>x.type==='credit'&&/\bvp/i.test(x.name||''));
     if(_vc){try{_vc.stmtOverrideKey=cardStmtClosed(_vc).closeStr;_vc.stmtOverride=15386829;}catch(e){}
       _vc.limit=cardTotDebt(_vc)+1720293;}
   }
-  if(!db._vibFix1){db._vibFix1=true;changed=true;ensureAccounts();
+  if(false&&!db._vibFix1){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._vibFix1=true;changed=true;ensureAccounts();
     const _ib=(db.accounts||[]).find(x=>x.type==='credit'&&/vib/i.test(x.name||''));
     if(_ib){const SPENT=27291335,LIMIT=105000000,AVAIL=68702501;
       _ib.opening=(_ib.opening||0)-(SPENT-Math.max(0,-acctBalance(_ib)));
       _ib.limit=LIMIT;
       try{const _t=cardTotDebt(_ib);if(Math.abs((LIMIT-_t)-AVAIL)>1000)_ib.limit=_t+AVAIL;}catch(e){}}
   }
-  if(!db._vibFix2){db._vibFix2=true;changed=true;ensureAccounts();
+  if(false&&!db._vibFix2){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._vibFix2=true;changed=true;ensureAccounts();
     const _ib2=(db.accounts||[]).find(x=>x.type==='credit'&&/vib/i.test(x.name||''));
     if(_ib2){try{_ib2.stmtOverrideKey=cardStmtClosed(_ib2).closeStr;_ib2.stmtOverride=0;}catch(e){}}
   }
-  if(!db._vibDefer2){db._vibDefer2=true;changed=true;ensureAccounts();
+  if(false&&!db._vibDefer2){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._vibDefer2=true;changed=true;ensureAccounts();
     (db.accounts||[]).filter(x=>x.type==='credit'&&/vib/i.test(x.name||'')).forEach(_ib=>{
       try{_ib.stmtOverrideKey=cardStmtClosed(_ib).closeStr;}catch(e){_ib.stmtOverrideKey='';}
       _ib.stmtOverride=0;});
   }
-  if(!db._vibAvail3){db._vibAvail3=true;changed=true;ensureAccounts();
+  if(false&&!db._vibAvail3){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._vibAvail3=true;changed=true;ensureAccounts();
     (db.accounts||[]).filter(x=>x.type==='credit'&&/vib/i.test(x.name||'')).forEach(_ib=>{
       try{_ib.limit=cardTotDebt(_ib)+68702501;}catch(e){}});
   }
-  if(!db._vibDue1){db._vibDue1=true;changed=true;ensureAccounts();
+  if(false&&!db._vibDue1){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._vibDue1=true;changed=true;ensureAccounts();
     (db.accounts||[]).filter(x=>x.type==='credit'&&/vib/i.test(x.name||'')).forEach(_ib=>{
       _ib.stDay=25;_ib.dueDay=18;_ib.stmtOverrideKey='2026-08-25';_ib.stmtOverride=27291335;});
   }
-  if(!db._vpLimit122){db._vpLimit122=true;changed=true;ensureAccounts();
+  if(false&&!db._vpLimit122){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._vpLimit122=true;changed=true;ensureAccounts();
     (db.accounts||[]).filter(x=>x.type==='credit'&&/\bvp/i.test(x.name||'')).forEach(c=>{c.limit=122000000});
   }
-  if(!db._vibSync2509){db._vibSync2509=true;changed=true;ensureAccounts();ensureInst();
+  if(false&&!db._vibSync2509){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._vibSync2509=true;changed=true;ensureAccounts();ensureInst();
     const _vb=(db.accounts||[]).find(x=>x.type==='credit'&&/vib/i.test(x.name||''));
     if(_vb){ // Sao kê VIB chốt 25/09/2026, hạn 20/10/2026 — kỳ trước 27.291.335 đã trả đủ
       const STMT_BAL=12198906, LIMIT=105000000; // 100tr + 5tr dự phòng
@@ -2994,21 +2994,21 @@ function migrateData(){
         const target=STMT_BAL+postSpend-postPaid;
         _vb.opening=(_vb.opening||0)-(target-(-acctBalance(_vb)));}catch(e){}}
   }
-  if(!db._vpSync2609){db._vpSync2609=true;changed=true;ensureAccounts();ensureInst();
+  if(false&&!db._vpSync2609){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._vpSync2609=true;changed=true;ensureAccounts();ensureInst();
     const _vc=(db.accounts||[]).find(x=>x.type==='credit'&&/\bvp/i.test(x.name||''));
     if(_vc){ // Sao kê VPBank kỳ 21/08–20/09/2026, hạn 05/10
       const TOTAL_DEBT=92130295, DUE=18439962, LIMIT=97500000;
       _vc.limit=LIMIT;
-      _vc.stmtOverrideKey='2026-09-20';_vc.stmtOverride=DUE;_vc.instFeeMonthly=2494190; // lãi trả góp hàng kỳ, để các kỳ sau tự tính đúng khi hết hạn override
+      _vc.stmtOverrideKey='2026-09-20';_vc.stmtOverride=DUE;// instFeeMonthly: KHÔNG gán (VP = 0, dữ liệu do MoneyNote quản lý)
       try{const instRem=db.installments.filter(i=>i.card===_vc.id&&(i.paid||0)<i.term).reduce((s,i)=>s+instRemaining(i),0);
         const dbtRem=(db.debts||[]).filter(d=>d.acct===_vc.id&&d.kind!=='receivable'&&!d.settled).reduce((s,d)=>s+(+d.remaining||0),0);
         const target=Math.max(0,TOTAL_DEBT-instRem-dbtRem);
         _vc.opening=(_vc.opening||0)-(target-Math.max(0,-acctBalance(_vc)));}catch(e){}}
   }
-  if(!db._vibLimitReal){db._vibLimitReal=true;changed=true;ensureAccounts();
+  if(false&&!db._vibLimitReal){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._vibLimitReal=true;changed=true;ensureAccounts();
     (db.accounts||[]).filter(x=>x.type==='credit'&&/vib/i.test(x.name||'')).forEach(c=>{c.limit=105000000});
   }
-  if(!db._mbSync2609){db._mbSync2609=true;changed=true;ensureAccounts();ensureInst();
+  if(false&&!db._mbSync2609){ /* seed cũ đã chạy xong — tắt hẳn, không ghi đè dữ liệu thẻ/góp */db._mbSync2609=true;changed=true;ensureAccounts();ensureInst();
     const _mb=(db.accounts||[]).find(x=>x.type==='credit'&&/\bmb/i.test(x.name||''));
     if(_mb){ // Sao kê MB kỳ 11/08–10/09/2026, hạn 25/09
       const TOTAL_DEBT=11708233, DUE=3646232, LIMIT=86925840;
@@ -6350,7 +6350,7 @@ function renderAcctReport(){
       const kyOf=d=>{if(d.term)return' <span style="font-size:13px">('+(d.paid||0)+'/'+d.term+' kỳ)</span>';const pmt=+d.monthlyPayment||0;if(pmt>0){const left=Math.ceil((+d.remaining||0)/pmt);return' <span style="font-size:13px">(còn '+left+' kỳ)</span>'}return''};
       extra+=`<div style="margin-top:8px;border-top:1px dashed var(--bdr);padding-top:7px;font-size:13px;line-height:1.8">
         ${cr&&val>0?`<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Dư nợ chi tiêu (sao kê + kỳ mới)</span><b style="color:var(--red)">${fmtK(val)} đ</b></div>`:''}
-        ${lkInst.map(i=>`<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Trả góp · ${i.name} <span style="font-size:13px">(${i.paid||0}/${i.term} kỳ)</span></span><b style="color:var(--red)">${fmtK(instRemNow(i,CI.closeStr))} đ</b></div>`).join('')}
+        ${lkInst.filter(i=>instRemNow(i,CI.closeStr)>0||(CI.stmt>0&&instInStmt(i,CI.closeStr)>0)).map(i=>`<div style="display:flex;justify-content:space-between;gap:8px"><span style="color:var(--muted);min-width:0">Trả góp · ${i.name} <span style="font-size:13px">(${i.paid||0}/${i.term} kỳ)</span></span><b style="color:var(--red);white-space:nowrap;flex-shrink:0">${fmtK(instRemNow(i,CI.closeStr)+(CI.stmt>0?instInStmt(i,CI.closeStr):0))} đ</b></div>`).join('')}
         ${lk.map(d=>`<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Nợ · ${d.name}${kyOf(d)}</span><b style="color:var(--red)">${fmtK(d.remaining)} đ</b></div>`).join('')}
         ${cr&&totDebt>0&&(val>0?1:0)+lk.length+lkInst.length>1?`<div style="display:flex;justify-content:space-between"><b>Tổng nợ hiện tại</b><b style="color:var(--red)">${fmtK(totDebt)} đ</b></div>`:''}
       </div>`;
@@ -6359,7 +6359,7 @@ function renderAcctReport(){
       const _x=stmtSplit(a),_s=_x.s;const due=nextDueDate(a);
       const pay=_x.pay,inst=_x.inst,spend=_x.spend,_fee=_x.fee;
       extra+=`<div style="margin-top:8px;background:var(--light);border-radius:10px;padding:9px 12px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14.5px;font-weight:700">Phải trả kỳ này <span style="font-weight:500;color:var(--muted);font-size:13px">(sao kê chốt ${_s.closeStr.slice(8,10)}/${_s.closeStr.slice(5,7)})</span></span><b style="font-size:15px;color:${pay?'var(--red)':'var(--green,var(--green))'}">${pay?formatMoney(pay)+' đ':(_s.paidSince?'Đã trả đủ':'0 đ')}</b></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14.5px;font-weight:700;min-width:0">Phải trả kỳ này <span style="font-weight:500;color:var(--muted);font-size:13px">(sao kê chốt ${_s.closeStr.slice(8,10)}/${_s.closeStr.slice(5,7)})</span></span><b style="white-space:nowrap;flex-shrink:0;font-size:15px;color:${pay?'var(--red)':'var(--green,var(--green))'}">${pay?formatMoney(pay)+' đ':(_s.paidSince?'Đã trả đủ':'0 đ')}</b></div>
         <div style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.7">
           ${stmtParts(_x).map(r=>`<div style="display:flex;justify-content:space-between"><span>${r[0]}</span><b>${formatMoney(r[1])} đ</b></div>`).join('')}
           ${due?`<div style="display:flex;justify-content:space-between"><span>Hạn thanh toán</span><b>${String(due.getDate()).padStart(2,'0')}/${String(due.getMonth()+1).padStart(2,'0')}</b></div>`:''}
@@ -7002,7 +7002,15 @@ async function ftCloudBackup(payload,why){try{const T=window._stTools;if(!T||!AU
 // ── Đồng bộ: gộp 3 chiều theo id khi hai thiết bị cùng sửa ──
 function ftH(v){const s=JSON.stringify(v===undefined?null:v,(k,x)=>typeof x==='string'&&(x==='[IMG_LOCAL]'||(x.length>2000&&x.startsWith('data:')))?'#img':x)||'';let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h+':'+s.length}
 const ftIsIdArr=v=>Array.isArray(v)&&v.every(x=>x&&typeof x==='object'&&x.id!=null);
-function ftBaseOf(d){const b={};for(const k in d){const v=d[k];if(ftIsIdArr(v)){const m={};v.forEach(x=>m[String(x.id)]=ftH(x));b[k]={a:m}}else b[k]={h:ftH(v)}}return b}
+function ftBaseOf(d){const b={};for(const k in d){const v=d[k];if(ftIsIdArr(v)){const m={};const fl=k!=='transactions';v.forEach(x=>{const h=ftH(x);if(!fl){m[String(x.id)]=h;return}const f={};Object.keys(x).forEach(q=>f[q]=ftH(x[q]));m[String(x.id)]={h,f}});b[k]={a:m}}else b[k]={h:ftH(v)}}return b}
+// Trường do MoneyNote quản lý: khi hai bên cùng sửa một phần tử mà không rõ ai sửa trường nào → ưu tiên bản trên máy chủ
+const FT_CLOUD_FIELDS=['startStmt','instFeeMonthly','stmtOverride','stmtOverrideKey','fee','feeMode','rate','rateMode','paid','lastStmt','lastPayDate','lastPayMonth'];
+function ftBH(b){return b==null?undefined:(typeof b==='string'?b:b.h)}
+function ftMergeEl(l,c,b){const lh=ftH(l),ch=ftH(c),bh=ftBH(b);if(lh===ch)return c;if(lh===bh)return c;if(ch===bh)return l;
+  const f=b&&typeof b==='object'?b.f:null;const o={};new Set([...Object.keys(l),...Object.keys(c)]).forEach(q=>{let v;
+    if(f&&q in f)v=ftH(l[q])===f[q]?c[q]:l[q];else if(f)v=l[q]===undefined?c[q]:(c[q]===undefined?l[q]:(ftH(l[q])===ftH(c[q])?c[q]:l[q]));
+    else v=FT_CLOUD_FIELDS.includes(q)?(c[q]!==undefined?c[q]:l[q]):(l[q]!==undefined?l[q]:c[q]);
+    if(v!==undefined)o[q]=v});return o}
 function ftGetBase(prev){try{return JSON.parse(localStorage.getItem(DB+(prev?'_baseprev':'_base'))||'null')}catch(e){return null}}
 function ftSetBase(d,rotate){try{if(rotate){const cur=localStorage.getItem(DB+'_base');if(cur)localStorage.setItem(DB+'_baseprev',cur)}localStorage.setItem(DB+'_base',JSON.stringify(ftBaseOf(d)))}catch(e){}}
 function ftPushed(){const v=parseInt(localStorage.getItem(DB+'_pushed'));if(isNaN(v)){localStorage.setItem(DB+'_pushed',String(localSeq));return localSeq}return v}
@@ -7011,8 +7019,8 @@ function ftMerge(L,C,B){B=B||{};const out={};const keys=new Set([...Object.keys(
   keys.forEach(k=>{const lv=L[k],cv=C[k],b=B[k];
     if(ftIsIdArr(lv)&&ftIsIdArr(cv)&&(!b||b.a)){const bm=b?b.a:{};const cm=new Map(cv.map(x=>[String(x.id),x]));const lm=new Set();const res=[];
       lv.forEach(l=>{const id=String(l.id);lm.add(id);const c=cm.get(id),lh=ftH(l);
-        if(c){res.push(lh===bm[id]?c:l)}else if(!(id in bm&&lh===bm[id]))res.push(l)});
-      cv.forEach(c=>{const id=String(c.id);if(lm.has(id))return;if(id in bm&&ftH(c)===bm[id])return;res.push(c)});
+        if(c){res.push(ftMergeEl(l,c,bm[id]))}else if(!(id in bm&&lh===ftBH(bm[id])))res.push(l)});
+      cv.forEach(c=>{const id=String(c.id);if(lm.has(id))return;if(id in bm&&ftH(c)===ftBH(bm[id]))return;res.push(c)});
       out[k]=res;return}
     const lh=ftH(lv);const pick=(b&&b.h===lh)?cv:(lv===undefined&&!(b)?cv:lv);if(pick!==undefined)out[k]=pick});
   return out}
@@ -7071,7 +7079,10 @@ async function pushToCloud(setDoc, doc, serverTimestamp) {
       const L=cdb&&ftBigLoss(cdb,db);
       if(L){await ftCloudBackup(cd.payload,'trước lần ghi '+L.a+'→'+L.b);try{await window.bkSnap('Trước khi ghi mất dữ liệu')}catch(e){}
         if(!confirm('Cảnh báo: lần đồng bộ này sẽ giảm dữ liệu trên máy chủ từ '+L.a+' xuống '+L.b+' mục.\n\nĐã lưu bản sao trên máy chủ.\nOK = vẫn ghi · Huỷ = lấy lại bản trên máy chủ')){
-          db=cdb;localSeq=Math.max(localSeq,cd._seq||0);ftSetPushed(cd._seq||0);ftSetBase(cdb,false);localStorage.setItem(DB,JSON.stringify(leanDbForLocal()));localStorage.setItem(DB+'_seq',String(localSeq));lastCloudSeq=Math.max(lastCloudSeq,cd._seq||0);renderAll();updateSyncUI('synced');toast('Đã lấy lại dữ liệu trên máy chủ ✓');return}}}}catch(e){console.warn('loss guard',e)}
+          db=cdb;localSeq=Math.max(localSeq,cd._seq||0);ftSetPushed(cd._seq||0);ftSetBase(cdb,false);localStorage.setItem(DB,JSON.stringify(leanDbForLocal()));localStorage.setItem(DB+'_seq',String(localSeq));lastCloudSeq=Math.max(lastCloudSeq,cd._seq||0);renderAll();updateSyncUI('synced');toast('Đã lấy lại dữ liệu trên máy chủ ✓');return}}
+      // Máy chủ có bản mới hơn từ app khác (MoneyNote / thiết bị khác) chưa nhận → gộp theo từng phần tử & từng trường, không ghi đè bản cũ trong bộ nhớ
+      if(cdb&&cdb.transactions&&cd._deviceId!==DEVICE_ID&&(cd._seq||0)>ftPushed()&&ftH(cdb)!==ftH(db)){db=ftMerge(db,cdb,ftGetBase(false));try{(db.installments||[]).forEach(i=>{try{instSync(i)}catch(e){}})}catch(e){}localSeq=Math.max(localSeq,cd._seq||0)+1;lastCloudSeq=Math.max(lastCloudSeq,cd._seq||0);localStorage.setItem(DB,JSON.stringify(leanDbForLocal()));localStorage.setItem(DB+'_seq',String(localSeq));try{renderAll()}catch(e){}}
+    }}catch(e){console.warn('loss guard',e)}
     // Loại bỏ ảnh base64 lớn trước khi sync (tiết kiệm quota)
     const dbToSync = JSON.parse(JSON.stringify(db));
     dbToSync.services = (dbToSync.services || []).map(sv => ({
@@ -10053,5 +10064,27 @@ html body.dark.dark .modal,html body.dark.dark .card{backdrop-filter:none!import
 html body.dark.dark input.dfmt,html body.dark.dark input.dfmt.form-input{color:transparent!important;-webkit-text-fill-color:transparent!important}
 html body.dark.dark .form-select,html body.dark.dark select.form-input{background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px 12px!important}
 </style>
+<script id="mn-no-dong">
+/* Hiển thị số tiền dạng gọn (1.2tr, 500K), bỏ "đ". Giữ đầy đủ ở số dư đầu trang, ô nhập, máy tính, Nhập nhanh. Chỉ đổi lớp hiển thị. */
+(function(){
+var SKIP='#top-balance,#calc-overlay,#qa-chat,input,textarea,select,option,script,style,code,pre,[contenteditable="true"],.no-short';
+function k(n){var a=Math.abs(n);if(a>=1e9)return(n/1e9).toFixed(1)+'tỷ';if(a>=1e6)return(n/1e6).toFixed(1)+'tr';if(a>=1e3)return Math.round(n/1e3)+'K';return String(Math.round(n))}
+var RD=/(\d{1,3}(?:\.\d{3})+|\d+)((?:,\d+)?)(\s?(?:tỷ|tr|K|k))?\s?(?:đ|₫|VNĐ|VND)(?![\p{L}\d])/gu;
+var RB=/(^|[^\d.,\p{L}])(\d{1,3}(?:\.\d{3}){2,})(?![\d.,]*\d)(?!\s?(?:tỷ|tr|K|k|đ))/gu;
+var RT=/^(\s*)(?:đ|₫)(?![\p{L}\d])/u;
+function cv(s){
+  s=s.replace(RD,function(m,n,dec,u){if(u)return n+dec+u.trim();var v=parseInt(n.replace(/\./g,''),10);return isNaN(v)?m:k(v)});
+  s=s.replace(RB,function(m,p,n){return p+k(parseInt(n.replace(/\./g,''),10))});
+  return s}
+function skip(el){return !el||(el.closest&&el.closest(SKIP))}
+function prevEndsNum(t){var p=t.previousSibling;while(p&&p.nodeType===3&&!p.nodeValue.trim())p=p.previousSibling;if(!p)return false;var x=(p.textContent||'').trim();return /(\d|tỷ|tr|K)$/.test(x)}
+function fix(t){var el=t.parentElement;if(skip(el))return;var v=t.nodeValue;if(!v||!/\d|đ|₫/.test(v))return;var n=cv(v);
+  if(RT.test(n)&&prevEndsNum(t))n=n.replace(RT,'$1');
+  if(n!==v)t.nodeValue=n}
+function walk(root){if(!root)return;if(root.nodeType===3){fix(root);return}if(root.nodeType!==1||skip(root))return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,a=[];while((t=w.nextNode()))a.push(t);a.forEach(fix)}
+function start(){walk(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(walk)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();
+</script>
 </body>
 </html>
