@@ -1605,7 +1605,7 @@ body:not(#_dx) .fab{bottom:32px!important;right:32px!important}
 <div class="topbar" id="topbar">
   <div style="display:flex;justify-content:space-between;align-items:flex-start">
     <div>
-      <div class="topbar-greeting" id="top-greeting">Xin chào, Đức</div>
+      <div class="topbar-greeting" id="top-greeting">Xin chào</div>
       <div id="top-caption" style="font-size:13px;opacity:.68;margin:5px 0 1px;font-weight:500">Tiết kiệm tháng</div>
       <div class="topbar-balance" id="top-balance">0 VND</div>
     </div>
@@ -2057,7 +2057,7 @@ body:not(#_dx) .fab{bottom:32px!important;right:32px!important}
     <div class="modal-handle"></div>
     <div class="modal-title" id="job-form-title">Thêm công việc mới</div>
     <div style="font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Thông tin công việc</div>
-    <div class="form-group"><label class="form-label">Tên công việc *</label><input class="form-input" id="jf-name" placeholder="Trạm dừng chân, Sửa văn phòng..."></div>
+    <div class="form-group"><label class="form-label">Tên công việc *</label><input class="form-input" id="jf-name" placeholder="Dự án A, Sửa văn phòng..."></div>
     <div class="fg-2col form-group">
       <div><label class="form-label">Người phụ trách</label><input class="form-input" id="jf-assignee" placeholder="Tên / bộ phận"></div>
       <div><label class="form-label">Loại công việc</label>
@@ -2982,7 +2982,7 @@ function applyFeatureFlags(){
 
 // ── DATA ──
 const DB='fintrack_v3';
-let db={transactions:[],cryptoTrades:[],assets:[],debts:[],services:[],journals:[],goals:[],recurring:[],projects:['Trạm dừng chân','Trạm xăng'],budgets:{personal:10000000,company:15000000,project:20000000}};
+let db={transactions:[],cryptoTrades:[],assets:[],debts:[],services:[],journals:[],goals:[],recurring:[],projects:['Dự án mẫu'],budgets:{personal:10000000,company:15000000,project:20000000}};
 let localMtime=parseInt(localStorage.getItem(DB+'_mtime'))||0;
 // Logical clock (seq) — KHÔNG phụ thuộc đồng hồ máy. Mỗi thay đổi cục bộ tăng seq lên.
 // Tránh lỗi: trước đây so sánh thời gian thực, nếu một thiết bị có đồng hồ sai/nhanh
@@ -6635,7 +6635,7 @@ function handleImport(e){const file=e.target.files[0];e.target.value='';if(!file
   if(!(await ftAsk('Nhập tệp có '+d.transactions.length+' giao dịch, thay cho '+(db.transactions||[]).length+' giao dịch hiện có?\n\nDữ liệu hiện tại được lưu thành một bản trên máy trước khi thay.',{ok:'Nhập'})))return;
   try{await window.bkSnap('Trước khi nhập tệp')}catch(_){}
   db=ftCleanIds(d);migrateData();save();renderAll();toast('Đã nhập dữ liệu ✓')};reader.readAsText(file)}
-function clearAllData(){const v=prompt('Xoá TOÀN BỘ dữ liệu trên mọi máy (đồng bộ). Không thể hoàn tác.\n\nGõ XOA để xác nhận:');if(String(v||'').trim().toUpperCase()!=='XOA'){if(v!=null)toast('Chưa xoá — cần gõ đúng XOA');return}try{bkSnap('Trước khi xoá toàn bộ')}catch(e){}db={transactions:[],cryptoTrades:[],assets:[],debts:[],services:[],journals:[],goals:[],recurring:[],projects:['Trạm dừng chân','Trạm xăng'],budgets:{personal:10000000,company:15000000,project:20000000}};save();renderAll();toast('Đã xóa dữ liệu')}
+function clearAllData(){const v=prompt('Xoá TOÀN BỘ dữ liệu trên mọi máy (đồng bộ). Không thể hoàn tác.\n\nGõ XOA để xác nhận:');if(String(v||'').trim().toUpperCase()!=='XOA'){if(v!=null)toast('Chưa xoá — cần gõ đúng XOA');return}try{bkSnap('Trước khi xoá toàn bộ')}catch(e){}db={transactions:[],cryptoTrades:[],assets:[],debts:[],services:[],journals:[],goals:[],recurring:[],projects:['Dự án mẫu'],budgets:{personal:10000000,company:15000000,project:20000000}};save();renderAll();toast('Đã xóa dữ liệu')}
 
 // ── APP LOCK (PIN + Face ID/WebAuthn) ──
 const LOCK_KEY='fintrack_lock';
@@ -6885,10 +6885,10 @@ function seedExtra(){
   if(!(db.jobs||[]).filter(j=>j.assignee||j.deadline||j.budget).length){
     const mkId=s=>'jb_seed'+s;
     const seedJobs=[
-      {id:mkId(1),name:'Trạm dừng chân HN',status:'open',progress:65,assignee:'Anh Minh',type:'Dự án đầu tư',date:'2026-04-01',deadline:'2026-08-30',budget:120000000,note:'Giai đoạn 2 - hoàn thiện mặt bằng'},
-      {id:mkId(2),name:'Sửa văn phòng pháp chế',status:'open',progress:30,assignee:'Chị Hương',type:'Xây dựng / Sửa chữa',date:'2026-06-10',deadline:'2026-07-05',budget:35000000,note:'Thay trần + điện nước'},
+      {id:mkId(1),name:'Dự án mẫu',status:'open',progress:65,assignee:'Anh Minh',type:'Dự án đầu tư',date:'2026-04-01',deadline:'2026-08-30',budget:120000000,note:'Giai đoạn 2 - hoàn thiện mặt bằng'},
+      {id:mkId(2),name:'Sửa văn phòng',status:'open',progress:30,assignee:'Chị Hương',type:'Xây dựng / Sửa chữa',date:'2026-06-10',deadline:'2026-07-05',budget:35000000,note:'Thay trần + điện nước'},
       {id:mkId(3),name:'Gia hạn giấy phép PCCC',status:'open',progress:80,assignee:'Anh Tú',type:'Hành chính / Pháp lý',date:'2026-05-15',deadline:'2026-06-25',budget:8000000,note:'Chờ thẩm duyệt lại'},
-      {id:mkId(4),name:'Hợp tác mở trạm xăng Bắc Ninh',status:'done',progress:100,assignee:'Ban giám đốc',type:'Hợp tác / Đối tác',date:'2026-02-01',deadline:'2026-05-31',budget:200000000,note:'Đã ký hợp đồng'}
+      {id:mkId(4),name:'Hợp tác mở cửa hàng',status:'done',progress:100,assignee:'Ban giám đốc',type:'Hợp tác / Đối tác',date:'2026-02-01',deadline:'2026-05-31',budget:200000000,note:'Đã ký hợp đồng'}
     ];
     seedJobs.forEach(sj=>{
       const ex=db.jobs.find(j=>j.name===sj.name);
@@ -6897,11 +6897,11 @@ function seedExtra(){
     });
     const jid=n=>{const j=db.jobs.find(x=>x.name===n);return j?j.id:''};
     const jtx=[
-      {id:9101,amount:40000000,desc:'Thu hồi vốn giai đoạn 1',category:'Trạm dừng chân HN',group:'project',date:'2026-05-20',note:'',flow:'in',jobId:jid('Trạm dừng chân HN')},
-      {id:9102,amount:15000000,desc:'Vật tư xây dựng',category:'Trạm dừng chân HN',group:'project',date:'2026-06-12',note:'',flow:'out',jobId:jid('Trạm dừng chân HN')},
-      {id:9103,amount:12000000,desc:'Nhân công sửa văn phòng',category:'Sửa văn phòng pháp chế',group:'project',date:'2026-06-15',note:'Đợt 1',flow:'out',jobId:jid('Sửa văn phòng pháp chế')},
+      {id:9101,amount:40000000,desc:'Thu hồi vốn giai đoạn 1',category:'Dự án mẫu',group:'project',date:'2026-05-20',note:'',flow:'in',jobId:jid('Dự án mẫu')},
+      {id:9102,amount:15000000,desc:'Vật tư xây dựng',category:'Dự án mẫu',group:'project',date:'2026-06-12',note:'',flow:'out',jobId:jid('Dự án mẫu')},
+      {id:9103,amount:12000000,desc:'Nhân công sửa văn phòng',category:'Sửa văn phòng',group:'project',date:'2026-06-15',note:'Đợt 1',flow:'out',jobId:jid('Sửa văn phòng')},
       {id:9104,amount:3000000,desc:'Phí thẩm duyệt PCCC',category:'Gia hạn giấy phép PCCC',group:'project',date:'2026-06-01',note:'',flow:'out',jobId:jid('Gia hạn giấy phép PCCC')},
-      {id:9105,amount:250000000,desc:'Thanh toán hợp đồng hợp tác',category:'Hợp tác mở trạm xăng Bắc Ninh',group:'project',date:'2026-05-28',note:'',flow:'in',jobId:jid('Hợp tác mở trạm xăng Bắc Ninh')}
+      {id:9105,amount:250000000,desc:'Thanh toán hợp đồng hợp tác',category:'Hợp tác mở cửa hàng',group:'project',date:'2026-05-28',note:'',flow:'in',jobId:jid('Hợp tác mở cửa hàng')}
     ];
     jtx.forEach(t=>{if(!db.transactions.some(x=>x.id===t.id))db.transactions.push(t)});
     syncProjectsFromJobs();added=true;
@@ -6912,7 +6912,7 @@ function seedExtra(){
 function seedDemo(){
   if(db._demoCashWiped)return;
   if(db.transactions.length||db.cryptoTrades.length||(db.services&&db.services.length)||(db.debts&&db.debts.length))return;
-  const SEED={"transactions":[{"id":1,"amount":25000000,"desc":"Lương tháng 6","category":"Lương","group":"personal","date":"2026-06-01","note":"","flow":"in"},{"id":2,"amount":7000000,"desc":"Thu nhập tư vấn pháp lý","category":"Online","group":"personal","date":"2026-06-03","note":"Tư vấn hợp đồng","flow":"in"},{"id":3,"amount":1500000,"desc":"Ăn trưa tuần 1","category":"Ăn uống","group":"personal","date":"2026-06-02","note":"","flow":"out"},{"id":4,"amount":800000,"desc":"Xăng xe","category":"Di chuyển","group":"personal","date":"2026-06-03","note":"","flow":"out"},{"id":5,"amount":3200000,"desc":"Sinh hoạt gia đình","category":"Gia đình","group":"personal","date":"2026-06-05","note":"","flow":"out"},{"id":6,"amount":700000,"desc":"Sách pháp luật","category":"Giáo dục","group":"personal","date":"2026-06-06","note":"","flow":"out"},{"id":31,"amount":780000,"desc":"Tiền điện tháng 6","category":"Điện","group":"personal","date":"2026-06-05","note":"EVN","flow":"out"},{"id":36,"amount":470000,"desc":"Tiền nước tháng 6","category":"Nước","group":"personal","date":"2026-06-05","note":"Nước sạch","flow":"out"},{"id":32,"amount":250000,"desc":"Internet FPT cáp quang","category":"Internet","group":"personal","date":"2026-06-04","note":"","flow":"out"},{"id":37,"amount":180000,"desc":"Truyền hình + Netflix","category":"Truyền hình","group":"personal","date":"2026-06-04","note":"","flow":"out"},{"id":38,"amount":150000,"desc":"Cước điện thoại","category":"Điện thoại","group":"personal","date":"2026-06-04","note":"","flow":"out"},{"id":33,"amount":6000000,"desc":"Tiền thuê nhà tháng 6","category":"Thuê nhà","group":"personal","date":"2026-06-01","note":"","flow":"out"},{"id":34,"amount":1000000,"desc":"Mừng cưới bạn đồng nghiệp","category":"Hiếu hỉ","group":"personal","date":"2026-06-07","note":"","flow":"out"},{"id":35,"amount":850000,"desc":"Bảo hiểm sức khỏe","category":"Bảo hiểm","group":"personal","date":"2026-06-08","note":"Đóng hàng tháng","flow":"out"},{"id":7,"amount":2500000,"desc":"Văn phòng phẩm pháp chế","category":"Phòng pháp chế","group":"company","date":"2026-06-02","note":"","flow":"out"},{"id":8,"amount":5000000,"desc":"Góp vốn trạm dừng chân HN","category":"Trạm dừng chân","group":"project","date":"2026-06-01","note":"Đợt 2","flow":"out"},{"id":9,"amount":22000000,"desc":"Lương tháng 5","category":"Lương","group":"personal","date":"2026-05-01","note":"","flow":"in"},{"id":10,"amount":1800000,"desc":"Ăn uống tháng 5","category":"Ăn uống","group":"personal","date":"2026-05-10","note":"","flow":"out"},{"id":11,"amount":2900000,"desc":"Gia đình tháng 5","category":"Gia đình","group":"personal","date":"2026-05-15","note":"","flow":"out"}],"cryptoTrades":[],"services":[{"id":"sv_001","name":"Tư vấn hợp đồng thuê mặt bằng trạm xăng","client":"Công ty TNHH ABC","phone":"0901234567","type":"Tư vấn pháp lý","date":"2026-06-02","deadline":"2026-07-03","fee":8000000,"cost":300000,"note":"Urgent - hạn cuối tháng","status":"open","transactions":[{"type":"income","amount":4000000,"date":"2026-06-02","note":"Thu cọc 50%"},{"type":"expense","amount":200000,"date":"2026-06-03","note":"Phí công chứng"},{"type":"income","amount":2000000,"date":"2026-06-26","note":""}]},{"id":"sv_002","name":"Đăng ký thay đổi ngành nghề kinh doanh","client":"Ông Nguyễn Văn B","phone":"0912345678","type":"🏢 Đăng ký doanh nghiệp","date":"2026-06-01","deadline":"2026-06-15","fee":3000000,"cost":250000,"note":"","status":"done","transactions":[{"type":"income","amount":3000000,"date":"2026-06-04","note":"Thanh toán đủ"},{"type":"expense","amount":150000,"date":"2026-06-01","note":"Lệ phí Sở KH&ĐT"},{"type":"expense","amount":100000,"date":"2026-06-02","note":"Phí bưu điện"}]},{"id":"sv_003","name":"Soạn thảo hợp đồng góp vốn dự án cao tốc","client":"Nhóm đầu tư Long An","phone":"0987654321","type":"Soạn thảo hợp đồng","date":"2026-06-05","deadline":"","fee":5000000,"cost":0,"note":"","status":"done","transactions":[]}],"journals":[],"goals":[{"name":"Tiết kiệm mua xe","type":"save","target":300000000,"current":50000000,"deadline":"2026-12-31"},{"name":"Thu nhập tháng 10tr+","type":"income","target":10000000,"current":0,"deadline":""}],"budgets":{"personal":10000000,"company":0,"project":0},"projects":["Trạm dừng chân"],"debts":[{"kind":"payable","name":"Phuong Nam","party":"MB","type":"bank","principal":8100000,"remaining":5405400,"monthlyPayment":675000,"rate":0,"term":12,"paid":5,"startDate":"2026-02-11","note":""},{"kind":"payable","name":"KK Mobile","party":"MB","type":"bank","principal":19800000,"remaining":3775200,"monthlyPayment":1650000,"rate":0,"term":12,"paid":10,"startDate":"2025-09-11","note":""},{"kind":"payable","name":"Tiền mặt","party":"LIO","type":"bank","principal":30000000,"remaining":25620000,"monthlyPayment":3660000,"rate":0,"term":10,"paid":3,"startDate":"2026-04-30","note":""},{"kind":"payable","name":"Tiền mặt","party":"LIO","type":"bank","principal":10000000,"remaining":14650000,"monthlyPayment":637000,"rate":0,"term":0,"paid":1,"startDate":"2026-05-30","note":""},{"kind":"payable","name":"Tiền mặt","party":"VP","type":"bank","principal":50000000,"remaining":44850000,"monthlyPayment":2578000,"rate":0,"term":0,"paid":2,"startDate":"2026-04-16","note":""},{"kind":"payable","name":"Tiền mặt","party":"VP","type":"bank","principal":40000000,"remaining":35875000,"monthlyPayment":2063000,"rate":0,"term":0,"paid":2,"startDate":"2026-04-17","note":""},{"kind":"payable","name":"Tiền mặt","party":"VP","type":"bank","principal":10600000,"remaining":9590000,"monthlyPayment":1010000,"rate":0,"term":12,"paid":1,"startDate":"2026-05-06","note":""}]};
+  const SEED={"transactions":[{"id":1,"amount":25000000,"desc":"Lương tháng 6","category":"Lương","group":"personal","date":"2026-06-01","note":"","flow":"in"},{"id":2,"amount":7000000,"desc":"Thu nhập tư vấn pháp lý","category":"Online","group":"personal","date":"2026-06-03","note":"Tư vấn hợp đồng","flow":"in"},{"id":3,"amount":1500000,"desc":"Ăn trưa tuần 1","category":"Ăn uống","group":"personal","date":"2026-06-02","note":"","flow":"out"},{"id":4,"amount":800000,"desc":"Xăng xe","category":"Di chuyển","group":"personal","date":"2026-06-03","note":"","flow":"out"},{"id":5,"amount":3200000,"desc":"Sinh hoạt gia đình","category":"Gia đình","group":"personal","date":"2026-06-05","note":"","flow":"out"},{"id":6,"amount":700000,"desc":"Sách pháp luật","category":"Giáo dục","group":"personal","date":"2026-06-06","note":"","flow":"out"},{"id":31,"amount":780000,"desc":"Tiền điện tháng 6","category":"Điện","group":"personal","date":"2026-06-05","note":"EVN","flow":"out"},{"id":36,"amount":470000,"desc":"Tiền nước tháng 6","category":"Nước","group":"personal","date":"2026-06-05","note":"Nước sạch","flow":"out"},{"id":32,"amount":250000,"desc":"Internet FPT cáp quang","category":"Internet","group":"personal","date":"2026-06-04","note":"","flow":"out"},{"id":37,"amount":180000,"desc":"Truyền hình + Netflix","category":"Truyền hình","group":"personal","date":"2026-06-04","note":"","flow":"out"},{"id":38,"amount":150000,"desc":"Cước điện thoại","category":"Điện thoại","group":"personal","date":"2026-06-04","note":"","flow":"out"},{"id":33,"amount":6000000,"desc":"Tiền thuê nhà tháng 6","category":"Thuê nhà","group":"personal","date":"2026-06-01","note":"","flow":"out"},{"id":34,"amount":1000000,"desc":"Mừng cưới bạn đồng nghiệp","category":"Hiếu hỉ","group":"personal","date":"2026-06-07","note":"","flow":"out"},{"id":35,"amount":850000,"desc":"Bảo hiểm sức khỏe","category":"Bảo hiểm","group":"personal","date":"2026-06-08","note":"Đóng hàng tháng","flow":"out"},{"id":7,"amount":2500000,"desc":"Văn phòng phẩm","category":"Văn phòng phẩm","group":"company","date":"2026-06-02","note":"","flow":"out"},{"id":8,"amount":5000000,"desc":"Góp vốn dự án mẫu","category":"Dự án mẫu","group":"project","date":"2026-06-01","note":"Đợt 2","flow":"out"},{"id":9,"amount":22000000,"desc":"Lương tháng 5","category":"Lương","group":"personal","date":"2026-05-01","note":"","flow":"in"},{"id":10,"amount":1800000,"desc":"Ăn uống tháng 5","category":"Ăn uống","group":"personal","date":"2026-05-10","note":"","flow":"out"},{"id":11,"amount":2900000,"desc":"Gia đình tháng 5","category":"Gia đình","group":"personal","date":"2026-05-15","note":"","flow":"out"}],"cryptoTrades":[],"services":[{"id":"sv_001","name":"Tư vấn hợp đồng thuê mặt bằng","client":"Công ty TNHH ABC","phone":"0901234567","type":"Tư vấn pháp lý","date":"2026-06-02","deadline":"2026-07-03","fee":8000000,"cost":300000,"note":"Urgent - hạn cuối tháng","status":"open","transactions":[{"type":"income","amount":4000000,"date":"2026-06-02","note":"Thu cọc 50%"},{"type":"expense","amount":200000,"date":"2026-06-03","note":"Phí công chứng"},{"type":"income","amount":2000000,"date":"2026-06-26","note":""}]},{"id":"sv_002","name":"Đăng ký thay đổi ngành nghề kinh doanh","client":"Ông Nguyễn Văn B","phone":"0912345678","type":"🏢 Đăng ký doanh nghiệp","date":"2026-06-01","deadline":"2026-06-15","fee":3000000,"cost":250000,"note":"","status":"done","transactions":[{"type":"income","amount":3000000,"date":"2026-06-04","note":"Thanh toán đủ"},{"type":"expense","amount":150000,"date":"2026-06-01","note":"Lệ phí Sở KH&ĐT"},{"type":"expense","amount":100000,"date":"2026-06-02","note":"Phí bưu điện"}]},{"id":"sv_003","name":"Soạn thảo hợp đồng góp vốn dự án","client":"Nhóm đầu tư B","phone":"0987654321","type":"Soạn thảo hợp đồng","date":"2026-06-05","deadline":"","fee":5000000,"cost":0,"note":"","status":"done","transactions":[]}],"journals":[],"goals":[{"name":"Tiết kiệm mua xe","type":"save","target":300000000,"current":50000000,"deadline":"2026-12-31"},{"name":"Thu nhập tháng 10tr+","type":"income","target":10000000,"current":0,"deadline":""}],"budgets":{"personal":10000000,"company":0,"project":0},"projects":["Dự án mẫu"],"debts":[]};
   Object.assign(db,SEED);
   // Ghi local nhưng KHÔNG bump mtime, để dữ liệu cloud (nếu có) luôn được ưu tiên khi đồng bộ lần đầu
   localStorage.setItem(DB,JSON.stringify(db));
@@ -7627,7 +7627,7 @@ document.body.classList.add('tbB','navC');
   document.head.appendChild(st);
 })();
 </script>
-<script src="desktop-extras.js?v=326"></script>
+<script src="desktop-extras.js?v=327"></script>
 <script>
 /* ═══ Lịch trả thẻ · dòng tiền 3 tháng · sao lưu · widget ═══ */
 (function(){
@@ -8821,16 +8821,16 @@ function reviewBody(rv,chat){
   return h;
 }
 window.rvDemo=function(){const ym=tdy().slice(0,7);{const cur=rvGet();if(cur&&!cur.demo)try{localStorage.setItem('ftAiReviewBak',JSON.stringify(cur))}catch(e){}}rvSet({at:tdy(),ym,demo:true,idx:[],data:{
- tom_tat:'Chi tháng này 8,2tr, vượt ngân sách 12%. Thẻ VP còn 18,4tr phải trả trong 5 ngày.',
+ tom_tat:'Chi tháng này 8,2tr, vượt ngân sách 12%. Thẻ A còn 5tr phải trả trong 5 ngày.',
  van_de:[
-  {loai:'the',muc_do:'cao',noi_dung:'Thẻ VP phải trả 18,4tr trước 05/10 (còn 5 ngày). Chưa có khoản thanh toán nào kỳ này.',sua:null},
+  {loai:'the',muc_do:'cao',noi_dung:'Thẻ A phải trả 5tr trước 05/10 (còn 5 ngày). Chưa có khoản thanh toán nào kỳ này.',sua:null},
   {loai:'chi_tieu',muc_do:'cao',noi_dung:'Ăn uống 3,9tr — cao hơn mức thường 45% (~2,7tr/tháng).',sua:null},
-  {loai:'trung',muc_do:'vua',noi_dung:'18/09 có 2 khoản Ăn uống 22k giống hệt nhau trên thẻ VP — có thể ghi trùng.',sua:{hanh_dong:'xoa',i:0}},
-  {loai:'sai_muc',muc_do:'vua',noi_dung:'23/09 “Khách sạn Vũng Tàu” 1,8tr đang ở mục Gia đình — nên chuyển sang Du lịch.',sua:{hanh_dong:'doi_muc',i:1,muc:'Du lịch'}},
+  {loai:'trung',muc_do:'vua',noi_dung:'18/09 có 2 khoản Ăn uống 22k giống hệt nhau trên thẻ A — có thể ghi trùng.',sua:{hanh_dong:'xoa',i:0}},
+  {loai:'sai_muc',muc_do:'vua',noi_dung:'23/09 “Khách sạn” 1,8tr đang ở mục Gia đình — nên chuyển sang Du lịch.',sua:{hanh_dong:'doi_muc',i:1,muc:'Du lịch'}},
   {loai:'thieu',muc_do:'thap',noi_dung:'Tiền điện tháng này chưa ghi — thường ~850k quanh ngày 12.',sua:null}
  ],
  du_bao:'Theo nhịp hiện tại, cuối tháng chi khoảng 11,5tr — vượt ngân sách 10tr khoảng 1,5tr.',
- loi_khuyen:['Trả thẻ VP 18,4tr trước 05/10 để tránh lãi ~2,5%/tháng.','Giữ Ăn uống dưới 150k/ngày trong 10 ngày còn lại.','Quẹt thẻ VIB cho khoản lớn tuần này — được thêm ~38 ngày miễn lãi.'],
+ loi_khuyen:['Trả thẻ A 5tr trước 05/10 để tránh lãi ~2,5%/tháng.','Giữ Ăn uống dưới 150k/ngày trong 10 ngày còn lại.','Quẹt thẻ B cho khoản lớn tuần này — được thêm ~38 ngày miễn lãi.'],
  thang_truoc:'Tháng 8 chi 9,1tr: Ăn uống 2,9tr, Di chuyển 1,6tr, Mua sắm 1,4tr. Mua sắm giảm 30% so với tháng 7. Bài học: đặt hạn mức riêng cho Ăn uống.'
 }});rvMore=false;renderAiHome();toast('Đã hiện nhận xét mẫu')};
 window.rvDemoClear=function(){const rv=rvGet();if(rv&&rv.demo){try{const b=localStorage.getItem('ftAiReviewBak');if(b){localStorage.setItem(RV_LS,b);localStorage.removeItem('ftAiReviewBak')}else localStorage.removeItem(RV_LS)}catch(e){}}renderAiHome();toast('Đã xoá mẫu')};
@@ -10058,7 +10058,7 @@ window.ftApplyUpdate=async function(){const b=document.querySelector('#upd-banne
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#upd-banner button');if(b){e.preventDefault();e.stopImmediatePropagation();ftApplyUpdate()}},true);
 })();
 </script>
-<script src="fintrack-rules.js?v=326"></script>
+<script src="fintrack-rules.js?v=327"></script>
 <script id="ft-dialogs">
 /* Hộp thoại trong app thay confirm/prompt/alert của trình duyệt + vùng chạm ≥44pt + aria-label */
 (function(){

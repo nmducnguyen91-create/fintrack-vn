@@ -1,11 +1,11 @@
 // FinTrack VN — service worker: mở tức thì từ bộ nhớ máy, cập nhật ngầm
-const CACHE = 'fintrack-shell-v326';
+const CACHE = 'fintrack-shell-v327';
 const ASSETS = [
   './',
   'fintrack-vn.html',
   'fintrack-desktop.html',
-  'desktop-extras.js?v=326',
-  'fintrack-rules.js?v=326',
+  'desktop-extras.js?v=327',
+  'fintrack-rules.js?v=327',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',
