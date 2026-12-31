@@ -3000,7 +3000,7 @@ const monthOf=d=>d?d.slice(0,7):'';
 const curMonth=()=>today().slice(0,7);
 const dateLabel=d=>{if(!d)return'';const dt=new Date(d+'T00:00:00');const wd=dt.toLocaleDateString('vi-VN',{weekday:'short'});return `${wd}, ${fmtDMY(d)}`};
 const fmtDMY=d=>{if(!d)return'';const p=String(d).slice(0,10).split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:d};
-const CAT_ICONS={'Ăn uống':'🍜','Di chuyển':'🚗','Mua sắm':'🛒','Giáo dục':'📚','Y tế':'🏥','Giải trí':'🎮','Gia đình':'👨‍👩‍👧','Điện':'⚡','Nước':'💧','Internet':'🌐','Truyền hình':'📺','Điện thoại':'📱','Thuê nhà':'🏘️','Bảo hiểm':'🛡️','Hiếu hỉ':'💐','Lưu trú':'🏨','Chăm sóc cá nhân':'💇','Biếu tặng / Từ thiện':'💝','Được tặng / cho':'🧧','Bán đồ / thanh lý':'🏷️','Lương':'💼','Thưởng':'🎁','Đầu tư':'📈','Lợi nhuận đầu tư':'📈','Online':'💻','Thu nhập online':'💻','Tạm ứng':'🧾','Hoàn ứng':'↩️','Thu từ khách hàng':'🤝','Doanh thu':'💵','Hoàn thuế':'🏛️','Thu khác':'💰','Tiếp khách':'🍽️','Công tác phí':'✈️','Văn phòng phẩm':'📎','Lương nhân viên':'👥','Thuê văn phòng':'🏢','Thuế & phí':'💸','Marketing':'📣','Vận chuyển':'🚚','Chi khác':'📦','Doanh thu công việc':'🪙','Thu hồi vốn':'📥','Góp vốn / Đầu tư':'📤','Chi vận hành':'⚙️','Chi xây dựng':'🏗️','Nhân công':'👷','Phòng pháp chế':'⚖️','Vận hành':'⚙️','Trạm dừng chân':'🛣️','Trạm xăng':'⛽','Khác':'🗂️'};
+const CAT_ICONS={'Ăn uống':'🍜','Di chuyển':'🚗','Mua sắm':'🛒','Giáo dục':'📚','Y tế':'🏥','Giải trí':'🎮','Gia đình':'👨‍👩‍👧','Điện':'⚡','Nước':'💧','Internet':'🌐','Truyền hình':'📺','Điện thoại':'📱','Thuê nhà':'🏘️','Bảo hiểm':'🛡️','Hiếu hỉ':'💐','Lưu trú':'🏨','Làm đẹp':'💇','Quà, từ thiện':'💝','Được tặng':'🧧','Bán đồ':'🏷️','Lương':'💼','Thưởng':'🎁','Đầu tư':'📈','Lãi đầu tư':'📈','Online':'💻','Tăng ca':'💻','Tạm ứng':'🧾','Hoàn ứng':'↩️','Thu từ khách hàng':'🤝','Doanh thu':'💵','Hoàn thuế':'🏛️','Thu khác':'💰','Tiếp khách':'🍽️','Công tác phí':'✈️','Văn phòng phẩm':'📎','Lương nhân viên':'👥','Thuê văn phòng':'🏢','Thuế & phí':'💸','Marketing':'📣','Vận chuyển':'🚚','Chi khác':'📦','Doanh thu công việc':'🪙','Thu hồi vốn':'📥','Góp vốn / Đầu tư':'📤','Chi vận hành':'⚙️','Chi xây dựng':'🏗️','Nhân công':'👷','Phòng pháp chế':'⚖️','Vận hành':'⚙️','Trạm dừng chân':'🛣️','Trạm xăng':'⛽','Khác':'🗂️'};
 // ── SVG ICON SYSTEM ──
 const _ip={
 coffee:'<path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>',
@@ -3059,17 +3059,17 @@ const _isvg=p=>'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" st
 const I={};Object.keys(_ip).forEach(k=>I[k]=_isvg(k));
 const DOT=c=>'<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+c+';flex-shrink:0"></span>';
 const DOT_G=DOT('var(--green)'),DOT_R=DOT('var(--red)'),DOT_Y=DOT('#e5b910'),DOT_O=DOT('#e67e22'),DOT_B=DOT('#2980b9'),DOT_N=DOT('#94a3b8');
-(function(){const M={'Ăn uống':'coffee','Di chuyển':'truck','Mua sắm':'cart','Giáo dục':'book','Y tế':'act','Giải trí':'play','Gia đình':'home','Điện':'zap','Nước':'drop','Internet':'globe','Truyền hình':'tv','Điện thoại':'phone','Thuê nhà':'key','Bảo hiểm':'shield','Hiếu hỉ':'heart','Lưu trú':'bed','Chăm sóc cá nhân':'act','Biếu tặng / Từ thiện':'heart','Được tặng / cho':'gift','Bán đồ / thanh lý':'card','Lương':'brief','Thưởng':'gift','Đầu tư':'up','Lợi nhuận đầu tư':'up','Online':'mon','Thu nhập online':'mon','Tạm ứng':'file','Hoàn ứng':'undo','Thu từ khách hàng':'users','Doanh thu':'usd','Hoàn thuế':'bank','Thu khác':'card','Tiếp khách':'coffee','Công tác phí':'send','Văn phòng phẩm':'clip','Lương nhân viên':'users','Thuê văn phòng':'brief','Thuế & phí':'bank','Marketing':'mega','Vận chuyển':'truck','Chi khác':'pkg','Doanh thu công việc':'usd','Thu hồi vốn':'undo','Góp vốn / Đầu tư':'usd','Chi vận hành':'tool','Chi xây dựng':'tool','Nhân công':'user','Phòng pháp chế':'file','Vận hành':'tool','Trạm dừng chân':'map','Trạm xăng':'drop','Khác':'clip'};Object.keys(CAT_ICONS).forEach(k=>{CAT_ICONS[k]=I[M[k]]||I.clip});})();
+(function(){const M={'Ăn uống':'coffee','Di chuyển':'truck','Mua sắm':'cart','Giáo dục':'book','Y tế':'act','Giải trí':'play','Gia đình':'home','Điện':'zap','Nước':'drop','Internet':'globe','Truyền hình':'tv','Điện thoại':'phone','Thuê nhà':'key','Bảo hiểm':'shield','Hiếu hỉ':'heart','Lưu trú':'bed','Làm đẹp':'act','Quà, từ thiện':'heart','Được tặng':'gift','Bán đồ':'card','Lương':'brief','Thưởng':'gift','Đầu tư':'up','Lãi đầu tư':'up','Online':'mon','Tăng ca':'mon','Tạm ứng':'file','Hoàn ứng':'undo','Thu từ khách hàng':'users','Doanh thu':'usd','Hoàn thuế':'bank','Thu khác':'card','Tiếp khách':'coffee','Công tác phí':'send','Văn phòng phẩm':'clip','Lương nhân viên':'users','Thuê văn phòng':'brief','Thuế & phí':'bank','Marketing':'mega','Vận chuyển':'truck','Chi khác':'pkg','Doanh thu công việc':'usd','Thu hồi vốn':'undo','Góp vốn / Đầu tư':'usd','Chi vận hành':'tool','Chi xây dựng':'tool','Nhân công':'user','Phòng pháp chế':'file','Vận hành':'tool','Trạm dừng chân':'map','Trạm xăng':'drop','Khác':'clip'};Object.keys(CAT_ICONS).forEach(k=>{CAT_ICONS[k]=I[M[k]]||I.clip});})();
 // Danh mục theo domain (tab) & dòng tiền (in=thu, out=chi) — để nút + mỗi tab chỉ hiện đúng khoản của tab đó
 const DOMAIN_CATS={
-  personal:{out:[['Ăn uống','🍜'],['Di chuyển','🚗'],['Mua sắm','🛒'],['Giáo dục','📚'],['Y tế','🏥'],['Điện','⚡'],['Nước','💧'],['Internet','🌐'],['Truyền hình','📺'],['Điện thoại','📱'],['Thuê nhà','🏘️'],['Bảo hiểm','🛡️'],['Hiếu hỉ','💐'],['Lưu trú','🏨'],['Chăm sóc cá nhân','💇'],['Biếu tặng / Từ thiện','💝'],['Giải trí','🎮'],['Gia đình','👨‍👩‍👧'],['Khác','🗂️']],
-    in:[['Lương','💼'],['Thưởng','🎁'],['Thu nhập online','💻'],['Lợi nhuận đầu tư','📈'],['Được tặng / cho','🧧'],['Bán đồ / thanh lý','🏷️'],['Khác','💰']]},
+  personal:{out:[['Ăn uống','🍜'],['Di chuyển','🚗'],['Mua sắm','🛒'],['Giáo dục','📚'],['Y tế','🏥'],['Điện','⚡'],['Nước','💧'],['Internet','🌐'],['Truyền hình','📺'],['Điện thoại','📱'],['Thuê nhà','🏘️'],['Bảo hiểm','🛡️'],['Hiếu hỉ','💐'],['Lưu trú','🏨'],['Làm đẹp','💇'],['Quà, từ thiện','💝'],['Giải trí','🎮'],['Gia đình','👨‍👩‍👧'],['Khác','🗂️']],
+    in:[['Lương','💼'],['Thưởng','🎁'],['Tăng ca','💻'],['Lãi đầu tư','📈'],['Được tặng','🧧'],['Bán đồ','🏷️'],['Khác','💰']]},
   company:{in:[['Tạm ứng','🧾'],['Hoàn ứng','↩️'],['Thu từ khách hàng','🤝'],['Doanh thu','💵'],['Hoàn thuế','🏛️'],['Thu khác','💰']],
     out:[['Tiếp khách','🍽️'],['Công tác phí','✈️'],['Văn phòng phẩm','📎'],['Lương nhân viên','👥'],['Thuê văn phòng','🏢'],['Thuế & phí','💸'],['Marketing','📣'],['Vận chuyển','🚚'],['Chi khác','📦']]},
   project:{in:[['Doanh thu công việc','🪙'],['Thu hồi vốn','📥'],['Thu khác','💰']],
     out:[['Góp vốn / Đầu tư','📤'],['Chi vận hành','⚙️'],['Chi xây dựng','🏗️'],['Nhân công','👷'],['Chi khác','📦']]}
 };
-(function(){const M={'Ăn uống':'coffee','Di chuyển':'truck','Mua sắm':'cart','Giáo dục':'book','Y tế':'act','Giải trí':'play','Gia đình':'home','Điện':'zap','Nước':'drop','Internet':'globe','Truyền hình':'tv','Điện thoại':'phone','Thuê nhà':'key','Bảo hiểm':'shield','Hiếu hỉ':'heart','Lưu trú':'bed','Chăm sóc cá nhân':'act','Biếu tặng / Từ thiện':'heart','Được tặng / cho':'gift','Bán đồ / thanh lý':'card','Lương':'brief','Thưởng':'gift','Đầu tư':'up','Lợi nhuận đầu tư':'up','Online':'mon','Thu nhập online':'mon','Tạm ứng':'file','Hoàn ứng':'undo','Thu từ khách hàng':'users','Doanh thu':'usd','Hoàn thuế':'bank','Thu khác':'card','Tiếp khách':'coffee','Công tác phí':'send','Văn phòng phẩm':'clip','Lương nhân viên':'users','Thuê văn phòng':'brief','Thuế & phí':'bank','Marketing':'mega','Vận chuyển':'truck','Chi khác':'pkg','Doanh thu công việc':'usd','Thu hồi vốn':'undo','Góp vốn / Đầu tư':'usd','Chi vận hành':'tool','Chi xây dựng':'tool','Nhân công':'user','Khác':'coin'};
+(function(){const M={'Ăn uống':'coffee','Di chuyển':'truck','Mua sắm':'cart','Giáo dục':'book','Y tế':'act','Giải trí':'play','Gia đình':'home','Điện':'zap','Nước':'drop','Internet':'globe','Truyền hình':'tv','Điện thoại':'phone','Thuê nhà':'key','Bảo hiểm':'shield','Hiếu hỉ':'heart','Lưu trú':'bed','Làm đẹp':'act','Quà, từ thiện':'heart','Được tặng':'gift','Bán đồ':'card','Lương':'brief','Thưởng':'gift','Đầu tư':'up','Lãi đầu tư':'up','Online':'mon','Tăng ca':'mon','Tạm ứng':'file','Hoàn ứng':'undo','Thu từ khách hàng':'users','Doanh thu':'usd','Hoàn thuế':'bank','Thu khác':'card','Tiếp khách':'coffee','Công tác phí':'send','Văn phòng phẩm':'clip','Lương nhân viên':'users','Thuê văn phòng':'brief','Thuế & phí':'bank','Marketing':'mega','Vận chuyển':'truck','Chi khác':'pkg','Doanh thu công việc':'usd','Thu hồi vốn':'undo','Góp vốn / Đầu tư':'usd','Chi vận hành':'tool','Chi xây dựng':'tool','Nhân công':'user','Khác':'coin'};
 Object.values(DOMAIN_CATS).forEach(d=>Object.values(d).forEach(list=>list.forEach(p=>{p[1]=I[M[p[0]]]||I.clip})));})();
 const CAT_COLORS=['#1a3c5e','#2980b9','#16a085','#8e44ad','#d35400','#c2185b','#5d4037','#f39c12','#7f8c8d','#e91e63','#0e7490','#6a1b9a','#b7791f','#2c3e50','#00897b','#5e35b1','#ef6c00','#3949ab'];
 
@@ -5912,11 +5912,12 @@ function populateCatSelect(domain,flow){
     sel.innerHTML=list.map(([n,ic])=>`<option value="${n}|${domain}">${n}</option>`).join('');
   }
 }
-const CAT_HINTS=[[/(kh[áa]ch s[ạa]n|hotel|resort|homestay|villa|airbnb|l[ưu]u tr[úu]|agoda|booking)/i,'Lưu trú'],[/(c[ắa]t t[óo]c|g[ội]i đ[ầâ]u|spa|gym|n[ạa]il|m[ỹy] ph[ẩâ]m|salon)/i,'Chăm sóc cá nhân'],[/(c[àa] ph[êe]|cafe|coffee|tr[àa] s[ữu]a|highlands|starbucks)/i,'Ăn uống'],[/(ăn|c[ơo]m|qu[áa]n|nh[àa] h[àa]ng|b[úu]n|ph[ởo]|food|baemin|grabfood)/i,'Ăn uống'],[/(grab|taxi|x[ăa]ng|xe [ôo]m|bus|v[ée] xe|gojek|be )/i,'Di chuyển'],[/(shopee|lazada|tiki|[áa]o|qu[ầa]n|gi[àa]y|mua s[ắa]m)/i,'Mua sắm'],[/(h[ọo]c ph[íi]|kho[áa] h[ọo]c|s[áa]ch)/i,'Giáo dục'],[/(thu[ốo]c|kh[áa]m|b[ệe]nh vi[ệe]n|nha khoa)/i,'Y tế'],[/(ti[ềe]n đi[ệe]n|evn)/i,'Điện'],[/(ti[ềe]n n[ưuơ]?[ớo]c)/i,'Nước'],[/(internet|wifi|fpt|c[áa]p quang)/i,'Internet'],[/(l[ưuơ]?[ơư]ng|salary)/i,'Lương'],[/(th[ưuơ]?[ởo]ng|bonus)/i,'Thưởng'],[/(netflix|spotify|gi[ải] tr[íi]|game|phim|r[ạa]p)/i,'Giải trí']];
+const CAT_HINTS=[[/(kh[áa]ch s[ạa]n|hotel|resort|homestay|villa|airbnb|l[ưu]u tr[úu]|agoda|booking)/i,'Lưu trú'],[/(c[ắa]t t[óo]c|g[ội]i đ[ầâ]u|spa|gym|n[ạa]il|m[ỹy] ph[ẩâ]m|salon)/i,'Làm đẹp'],[/(c[àa] ph[êe]|cafe|coffee|tr[àa] s[ữu]a|highlands|starbucks)/i,'Ăn uống'],[/(ăn|c[ơo]m|qu[áa]n|nh[àa] h[àa]ng|b[úu]n|ph[ởo]|food|baemin|grabfood)/i,'Ăn uống'],[/(grab|taxi|x[ăa]ng|xe [ôo]m|bus|v[ée] xe|gojek|be )/i,'Di chuyển'],[/(shopee|lazada|tiki|[áa]o|qu[ầa]n|gi[àa]y|mua s[ắa]m)/i,'Mua sắm'],[/(h[ọo]c ph[íi]|kho[áa] h[ọo]c|s[áa]ch)/i,'Giáo dục'],[/(thu[ốo]c|kh[áa]m|b[ệe]nh vi[ệe]n|nha khoa)/i,'Y tế'],[/(ti[ềe]n đi[ệe]n|evn)/i,'Điện'],[/(ti[ềe]n n[ưuơ]?[ớo]c)/i,'Nước'],[/(internet|wifi|fpt|c[áa]p quang)/i,'Internet'],[/(l[ưuơ]?[ơư]ng|salary)/i,'Lương'],[/(th[ưuơ]?[ởo]ng|bonus)/i,'Thưởng'],[/(netflix|spotify|gi[ải] tr[íi]|game|phim|r[ạa]p)/i,'Giải trí']];
 function suggestCat(){
   if(catManual)return;
   const desc=(document.getElementById('f-desc').value||'').trim();if(!desc)return;
   const sel=document.getElementById('f-cat');if(!sel)return;
+  {const nc=modalDomain==='personal'&&window.ftNewCat&&ftNewCat(desc,txType==='income'?'in':'out');const o=nc&&[...sel.options].find(x=>x.value.startsWith(nc+'|'));if(o){if(sel.value!==o.value){sel.value=o.value;suggestAcct()}return}}
   for(const [re0,cat] of CAT_HINTS){const re=new RegExp('(?<![\\p{L}])(?:'+re0.source+')','iu');if(re.test(desc)){const opt=[...sel.options].find(o=>o.value.startsWith(cat+'|'));if(opt&&sel.value!==opt.value){sel.value=opt.value;suggestAcct()}break;}}
 }
 // Gợi ý tài khoản theo thói quen: tài khoản dùng nhiều nhất (ưu tiên gần đây) cho cùng danh mục + chiều thu/chi
@@ -6109,7 +6110,7 @@ function cardStmtClosed(card){
   const paidSince=(db.transactions||[]).filter(t=>t.flow==='xfer'&&t.to===card.id&&t.date>=cStr).reduce((s,t)=>s+t.amount,0);
   const inst=db.installments.filter(i=>i.card===card.id).reduce((s,i)=>s+instInStmt(i,cStr),0);
   const dmp=(db.debts||[]).filter(d=>d.acct===card.id&&d.kind!=='receivable'&&(+d.remaining||0)>0&&+d.monthlyPayment&&(d.lastPayDate||d.lastPayMonth||'')<cStr).reduce((s,d)=>s+(+d.monthlyPayment)+debtFeeNext(d),0);
-  const instFee=(+card.instFeeMonthly||0)+db.installments.filter(i=>i.card===card.id).reduce((s,i)=>s+instFeeInStmt(i,cStr),0);
+  const _ia=db.installments.filter(i=>i.card===card.id);const instFee=(_ia.some(i=>instInStmt(i,cStr))?(+card.instFeeMonthly||0):0)+_ia.reduce((s,i)=>s+instFeeInStmt(i,cStr),0);
   const paidInst=0; // kỳ góp luôn nằm trong sao kê của nó — mọi khoản trả đều trừ vào sao kê
   const _raw=spend+inst+dmp+instFee,_paid=Math.max(0,paidSince-paidInst);
   let stmt=Math.max(0,_raw-_paid),over=Math.max(0,_paid-_raw);
@@ -6275,14 +6276,14 @@ function renderAcctReport(){
         ${cr&&val>0?`<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Dư nợ chi tiêu (sao kê + kỳ mới)</span><b style="color:var(--red)">${fmtK(val)}</b></div>`:''}
         ${lkInst.filter(i=>instRemNow(i,CI.closeStr)>0||(CI.stmt>0&&instInStmt(i,CI.closeStr)>0)).map(i=>`<div style="display:flex;justify-content:space-between;gap:8px"><span style="color:var(--muted);min-width:0">Trả góp · ${escH(i.name)} <span style="font-size:13px">(${i.paid||0}/${i.term} kỳ)</span></span><b style="color:var(--red);white-space:nowrap;flex-shrink:0">${fmtK(instRemNow(i,CI.closeStr)+(CI.stmt>0?instInStmt(i,CI.closeStr):0))}</b></div>`).join('')}
         ${lk.map(d=>`<div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Nợ · ${escH(d.name)}${kyOf(d)}</span><b style="color:var(--red)">${fmtK(d.remaining)}</b></div>`).join('')}
-        ${cr&&totDebt>0&&(val>0?1:0)+lk.length+lkInst.length>1?`<div style="display:flex;justify-content:space-between"><b>Tổng nợ hiện tại</b><b style="color:var(--red);white-space:nowrap">${fmtFull(totDebt)}</b></div>`:''}
+        ${cr&&totDebt>0&&(val>0?1:0)+lk.length+lkInst.length>1?`<div style="display:flex;justify-content:space-between"><b>Tổng nợ hiện tại</b><b style="color:var(--red);white-space:nowrap">${fmtK(totDebt)}</b></div>`:''}
       </div>`;
     }
     if(cr){
       const _x=stmtSplit(a),_s=_x.s;const due=nextDueDate(a);
       const pay=_x.pay,inst=_x.inst,spend=_x.spend,_fee=_x.fee;
       extra+=`<div style="margin-top:8px;background:var(--light);border-radius:10px;padding:9px 12px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14.5px;font-weight:700;min-width:0">Phải trả kỳ này <span style="font-weight:500;color:var(--muted);font-size:13px">(sao kê chốt ${_s.closeStr.slice(8,10)}/${_s.closeStr.slice(5,7)})</span></span><b style="white-space:nowrap;flex-shrink:0;font-size:15px;color:${pay?'var(--red)':'var(--green,var(--green))'}">${pay?fmtFull(pay):(_s.paidSince?'Đã trả đủ':'0 đ')}</b></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14.5px;font-weight:700;min-width:0">Phải trả kỳ này <span style="font-weight:500;color:var(--muted);font-size:13px">(sao kê chốt ${_s.closeStr.slice(8,10)}/${_s.closeStr.slice(5,7)})</span></span><b style="white-space:nowrap;flex-shrink:0;font-size:15px;color:${pay?'var(--red)':'var(--green,var(--green))'}">${pay?fmtK(pay):(_s.paidSince?'Đã trả đủ':'0 đ')}</b></div>
         <div style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.7">
           ${stmtParts(_x).map(r=>`<div style="display:flex;justify-content:space-between"><span>${r[0]}</span><b>${fmtK(r[1])}</b></div>`).join('')}
           ${due?`<div style="display:flex;justify-content:space-between"><span>Hạn thanh toán</span><b>${String(due.getDate()).padStart(2,'0')}/${String(due.getMonth()+1).padStart(2,'0')}</b></div>`:''}
@@ -6314,7 +6315,7 @@ function renderAcctReport(){
         </div>
         <div style="text-align:right">
           <div style="font-size:13px;color:var(--muted)">${cr?'Tổng nợ hiện tại':'Số dư'}</div>
-          <div style="font-size:17px;font-weight:800;color:${cr?(totDebt>0?'var(--red)':'var(--muted)'):color}">${cr?fmtFull(totDebt):(val<0?'−':'')+fmtK(Math.abs(val))}</div>
+          <div style="font-size:17px;font-weight:800;color:${cr?(totDebt>0?'var(--red)':'var(--muted)'):color}">${cr?fmtK(totDebt):(val<0?'−':'')+fmtK(Math.abs(val))}</div>
         </div>
       </div>
       <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px">
@@ -6380,7 +6381,7 @@ function instFeeSync(){const g=id=>document.getElementById(id);if(!g('in-feemode
   const it={feeMode:fm,fee:fm==='none'?0:getMoneyVal('in-fee'),rateMode:rm,rate:rm==='none'?0:(parseFloat(g('in-rate').value)||0),total,per,term};const pv=g('in-fee-preview');
   if(!term||!per||(!it.fee&&!it.rate)){pv.textContent='';return}
   const e0=instExtraAt(it,0),e1=term>1?instExtraAt(it,1):0,eL=instExtraAt(it,term-1),tot=instExtraTotal(it);
-  pv.innerHTML='Kỳ 1: <b style="color:var(--text)">'+formatMoney(per+e0)+'</b>'+(term>1?' · các kỳ sau '+(e1!==eL?formatMoney(per+e1)+' → '+formatMoney(per+eL):formatMoney(per+e1))+' đ':'')+' · tổng phí + lãi <b style="color:var(--text)">'+formatMoney(tot)+'</b>'}
+  pv.innerHTML='Kỳ 1: <b style="color:var(--text)">'+formatMoney(per+e0)+'</b>'+(term>1?' · các kỳ sau '+(e1!==eL?formatMoney(per+e1)+' → '+formatMoney(per+eL):formatMoney(per+e1)):'')+' · tổng phí + lãi <b style="color:var(--text)">'+formatMoney(tot)+'</b>'}
 // ── Phí riêng từng khoản nợ (đồng bộ MoneyNote) ──
 function debtTermOf(d){if(+d.term>0)return +d.term;const m=+d.monthlyPayment||0;return m>0?(d.paid||0)+Math.ceil((+d.remaining||0)/m):0}
 function debtFeeAt(d,k){const f=+d.fee||0;if(!f||!d||k<0)return 0;const n=debtTermOf(d);if(n&&k>=n)return 0;
@@ -7840,12 +7841,14 @@ function histFor(desc,flow){
   for(const t of tx){if(nz(t.desc).trim().startsWith(w)){if(!best||t.date>best.date)best=t}}
   return best;
 }
-function pickCat(desc,flow,hist){
+function pickCat(desc,flow,hist){const c=pickCat0(desc,flow,hist);if(hist&&hist.category)return c;
+  if(['Khác','Gia đình','Thuê nhà','Mua sắm'].includes(c)){const nc=window.ftNewCat&&ftNewCat(desc,flow);if(nc&&catNames(flow).includes(nc))return nc}return c}
+function pickCat0(desc,flow,hist){
   const names=catNames(flow);
   if(hist&&hist.category)return hist.category;
   if(flow==='in'){
     const d=nz(desc);
-    const M=[['luong','Lương'],['thuong|bonus','Thưởng'],['online|affiliate|youtube','Thu nhập online'],['lai|co tuc|dau tu','Lợi nhuận đầu tư'],['tang|cho|li xi|mung','Được tặng / cho'],['ban|thanh ly','Bán đồ / thanh lý']];
+    const M=[['luong','Lương'],['thuong|bonus','Thưởng'],['tang ca|lam them|overtime','Tăng ca'],['lai|co tuc|dau tu','Lãi đầu tư'],['tang|cho|li xi|mung','Được tặng'],['ban|thanh ly','Bán đồ']];
     for(const [re,c] of M)if(W(re).test(d)&&names.includes(c))return c;
     return names.includes('Khác')?'Khác':(names[names.length-1]||'Khác');
   }
@@ -7990,7 +7993,7 @@ function parseText(t){
    res.forEach(r=>{r._hd=hasD(r._p)})}
   res.forEach(r=>{const n=nz(r._p);if(ctx.account&&!findAcct(n,[]))r.account=ctx.account;if(ctx.date&&!r._hd)r.date=ctx.date;delete r._p;delete r._hd});
   res.forEach(r=>{if(r.flow==='out'&&/^(tra no|tra lai)/.test(nz(r.desc))&&!r.why)r.category='Trả nợ'});
-  res.forEach(r=>{const d=nz(r.desc);if(r.flow==='out'&&!r.why&&/^(chuyen|gui|dua|bieu)( tien)? (cho|bieu)?/.test(d)&&/(?<![a-z])(cho|bieu)(?![a-z])/.test(d)){const fam=/(?<![a-z])(me|bo|ba|vo|chong|con|ong|ngoai|noi|gia dinh)(?![a-z])/.test(d);const c=fam?'Gia đình':'Biếu tặng / Từ thiện';if(catNames('out').includes(c))r.category=c}});
+  res.forEach(r=>{const d=nz(r.desc);if(r.flow==='out'&&!r.why&&/^(chuyen|gui|dua|bieu)( tien)? (cho|bieu)?/.test(d)&&/(?<![a-z])(cho|bieu)(?![a-z])/.test(d)){const fam=/(?<![a-z])(me|bo|ba|vo|chong|con|ong|ngoai|noi|gia dinh)(?![a-z])/.test(d);const c=fam?'Gia đình':'Quà, từ thiện';if(catNames('out').includes(c))r.category=c}});
   return res;
 }
 window.ftParseQuick=parseText;
@@ -10054,6 +10057,7 @@ html body.dark.dark .modal,html body.dark.dark .card{backdrop-filter:none!import
 html body.dark.dark input.dfmt,html body.dark.dark input.dfmt.form-input{color:transparent!important;-webkit-text-fill-color:transparent!important}
 html body.dark.dark .form-select,html body.dark.dark select.form-input{background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px 12px!important}
 </style>
+<script src="fintrack-rules.js?v=326"></script>
 <script id="ft-dialogs">
 /* Hộp thoại trong app thay confirm/prompt/alert của trình duyệt + vùng chạm ≥44pt + aria-label */
 (function(){
