@@ -1,10 +1,10 @@
 // FinTrack VN — service worker: mở tức thì từ bộ nhớ máy, cập nhật ngầm
-const CACHE = 'fintrack-shell-v324';
+const CACHE = 'fintrack-shell-v325';
 const ASSETS = [
   './',
   'fintrack-vn.html',
   'fintrack-desktop.html',
-  'desktop-extras.js?v=280',
+  'desktop-extras.js?v=325',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',
@@ -12,11 +12,18 @@ const ASSETS = [
   'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js'
 ];
 
+// Vercel (cleanUrls) chuyển hướng *.html → đường dẫn gọn. Trình duyệt từ chối mở trang bằng phản hồi đã bị chuyển hướng,
+// nên phải gói lại thành phản hồi thường trước khi lưu.
+async function plain(res) {
+  if (!res.redirected) return res;
+  return new Response(await res.blob(), { status: res.status, headers: { 'Content-Type': res.headers.get('Content-Type') || 'text/html;charset=utf-8' } });
+}
+
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c =>
     Promise.all(ASSETS.map(u =>
-      fetch(new Request(u, { cache: 'reload' })).then(r => { if (r.ok || r.type === 'opaque') return c.put(u, r); }).catch(() => {})
+      fetch(new Request(u, { cache: 'reload' })).then(async r => { if (r.ok || r.type === 'opaque') return c.put(u, await plain(r)); }).catch(() => {})
     ))
   ));
 });
@@ -61,8 +68,9 @@ self.addEventListener('fetch', e => {
       const cache = await caches.open(CACHE);
       const cached = (await cache.match(key)) || (key.endsWith('/') ? await cache.match('fintrack-vn.html') : null);
       const cachedCopy = cached ? cached.clone() : null;
-      const net = fetch(req, { cache: 'no-store' }).then(async res => {
-        if (!res || !res.ok) return res;
+      const net = fetch(key, { cache: 'no-store' }).then(async raw => {
+        if (!raw || !raw.ok) return raw;
+        const res = await plain(raw);
         const fresh = await res.clone().text();
         const old = cachedCopy ? await cachedCopy.text() : null;
         await cache.put(key, res.clone());

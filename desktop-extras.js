@@ -2,7 +2,7 @@
 (function(){
   const GROUPS={personal:'Cá nhân',company:'Công ty',project:'Công việc'};
   let sort={col:'date',dir:-1};
-  let selTxId=null,qaEditId=null,repGroup='',repMonth=new Date().toISOString().slice(0,7),calMonth=new Date().toISOString().slice(0,7),calDay=null;
+  let selTxId=null,qaEditId=null,repGroup='',repMonth=curMonth(),calMonth=curMonth(),calDay=null;
   const acctName=id=>{const a=(db.accounts||[]).find(x=>x.id===id);return a?a.name:(id||'')};
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const dt=d=>{if(!d)return'';const p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d};
