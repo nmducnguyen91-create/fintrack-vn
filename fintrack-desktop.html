@@ -7056,7 +7056,9 @@ function ftSizeWarn(bytes){
 }
 // ── Mỗi tài khoản một vùng dữ liệu trên máy: đăng xuất / đổi tài khoản thì cất riêng vào IndexedDB, đăng nhập lại thì lấy ra ──
 const FT_OWNER=DB+'_owner',FT_KEEP=/^(device_id|fintrack_lock|dark|ftOwner0|setItem)$/;
-const ftRawKeys=()=>Object.keys(localStorage).filter(k=>!FT_KEEP.test(k));
+// Chỉ đụng tới khoá của FinTrack: trên GitHub Pages, MoneyNote và các app khác dùng chung bộ nhớ của tên miền
+const FT_MINE=/^(fintrack_v3|ft|ah(Pins|Usage|Manual)|qa|dk_|settings_seq_(app|desktop)$|(homeCollapsed|autoHide|fcDays|fcLiving|lastAcct|lastNotif|ob_done)$)/,FT_OTHER=/^(ftCap|ftBkDay$)/;
+const ftRawKeys=()=>Object.keys(localStorage).filter(k=>FT_MINE.test(k)&&!FT_OTHER.test(k)&&!FT_KEEP.test(k));
 function ftClearLocal(){ftRawKeys().forEach(k=>{delete localStorage[k]})}
 async function ftStash(uid){
   try{const kv={};ftRawKeys().forEach(k=>{kv[k]=localStorage[k]});

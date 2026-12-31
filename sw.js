@@ -34,7 +34,7 @@ self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     if (self.registration.navigationPreload) { try { await self.registration.navigationPreload.disable(); } catch (_) {} }
     const ks = await caches.keys();
-    await Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)));
+    await Promise.all(ks.filter(k => k.startsWith('fintrack-') && k !== CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
